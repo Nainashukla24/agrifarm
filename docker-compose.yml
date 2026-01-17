@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: agrifarm-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: agrifarm_db
+      MYSQL_USER: agrifarm
+      MYSQL_PASSWORD: agrifarmpass
+    ports:
+      - "3307:3306"
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - agrifarm-net
+
+volumes:
+  mysql_data:
+
+networks:
+  agrifarm-net:
+    driver: bridge

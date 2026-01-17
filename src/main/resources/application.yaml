@@ -1,0 +1,23 @@
+server:
+  port: 9090
+
+spring:
+  main:
+    web-application-type: servlet
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/agrifarm_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: agrifarm
+    password: agrifarmpass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+jwt:
+  secret: "SOA9VoaUe1JNbsnZl7iL5FLwwzBblFZ2B7yt9QLe+BKGhwkVNiHCXTYS97sMwr58OFPJ2bFCSR3qCnRLeQn1Aw=="
+  expiration-minutes: 60
